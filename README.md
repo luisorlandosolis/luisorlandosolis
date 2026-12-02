@@ -202,18 +202,18 @@ I design, build, validate, and document integrated platforms spanning infrastruc
 flowchart LR
     subgraph F["Foundation"]
         direction TB
-        D01[Dev-Ops-01<br>Secure Remote Operations] --> D02[Dev-Ops-02<br>Multi-OS Automation]
-        D02 --> D03[Dev-Ops-03<br>Infrastructure Provisioning]
+        D01["Dev-Ops-01<br>Secure Remote Operations"] --> D02["Dev-Ops-02<br>Multi-OS Automation"]
+        D02 --> D03["Dev-Ops-03<br>Infrastructure Provisioning"]
     end
     subgraph O["Observability & Security"]
         direction TB
-        D04[Dev-Ops-04<br>FinOps & Observability] --> D05[Dev-Ops-05<br>Certificate Lifecycle & Security]
-        D05 --> D06[Dev-Ops-06<br>Recovery Automation]
+        D04["Dev-Ops-04<br>FinOps & Observability"] --> D05["Dev-Ops-05<br>Certificate Lifecycle & Security"]
+        D05 --> D06["Dev-Ops-06<br>Recovery Automation"]
     end
     subgraph R["Administration & Resilience"]
         direction TB
-        D07[Dev-Ops-07<br>KrakkenOS Asset Operations] --> D08[Dev-Ops-08<br>Data Resilience & Recovery]
-        D08 --> D09[Dev-Ops-09<br>Security Station Deployment]
+        D07["Dev-Ops-07<br>KrakkenOS Asset Operations"] --> D08["Dev-Ops-08<br>Data Resilience & Recovery"]
+        D08 --> D09["Dev-Ops-09<br>Security Station Deployment"]
     end
     subgraph K["Cloud Native Delivery"]
         direction TB
@@ -228,5 +228,7 @@ flowchart LR
         D14 --> D15["Dev-Ops-15<br>Enterprise Identity + Administration"]
     end
     F --> O --> R --> K --> E
+```
 
+**Next:** Completing Dev-Ops-14 AIOps & RAG Remediation Platform.
 **Next:** Completing Dev-Ops-14 AIOps & RAG Remediation Platform.
