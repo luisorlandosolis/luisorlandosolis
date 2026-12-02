@@ -154,9 +154,18 @@ mindmap
 | Complete | [Dev-Ops-10.5 — CI/CD Platform](https://github.com/luisorlandosolis/dev-ops-10-5-ci-cd-platform) | GitHub integration, Jenkins automation, Pipeline-as-Code, static and dynamic agents, operational validation, and hybrid infrastructure validation |
 | Complete | [Dev-Ops-11 — Source Control & Modernized Delivery Automation Platform](https://github.com/luisorlandosolis/dev-ops-11-source-control-modernized-delivery-automation-platform) | GitHub Actions, static self-hosted runners, ARC dynamic runners, Kubernetes-native workflow execution, custom telemetry, Prometheus, Grafana, platform observability, desired-state monitoring, and operational dashboards |
 | Complete | [Dev-Ops-12 — GitOps & Configuration Management Platform](https://github.com/luisorlandosolis/dev-ops-12-gitops-configuration-management-platform-public) | GitOps configuration governance, ArgoCD, Kubernetes RBAC, private-CA PKI/TLS, network governance, declarative configuration management, and functional validation |
+| Complete | [Dev-Ops-13 — Platform Resilience & Recovery Orchestration Platform](https://github.com/luisorlandosolis/dev-ops-13-platform-resilience-recovery-orchestration-platform-Public) | Platform resilience, backup and recovery orchestration, automated failover workflows, disaster recovery validation, and operational continuity |
+| Complete | [Dev-Ops-13.5 — Unified Telemetry & Observability Platform](https://github.com/luisorlandosolis/dev-ops-13.5-unified-telemetry-observability-platform) | Unified telemetry collection, metrics aggregation, centralized logging, cross-platform observability pipelines, and operational dashboards |
+| In Progress | [Dev-Ops-14 — AIOps & RAG Remediation Platform](https://github.com/luisorlandosolis/dev-ops-14-aiops-rag-remediation-platform) | Automated incident triage, retrieval-augmented runbook reasoning, drift diagnosis, and verified remediation workflows built on platform readiness signals |
+| Complete | [Dev-Ops-15 — Enterprise Identity & Administration Platform](https://github.com/luisorlandosolis/dev-ops-15-enterprise-identity-administration-platform) | Enterprise identity lifecycle management, Active Directory governance, role-based access control, privileged administration, and directory automation |
 
 ### Highlights
 
+- Engineered a platform resilience and recovery orchestration layer featuring automated backup verification, failover workflows, and disaster recovery validation.
+
+- Built a unified telemetry and observability platform consolidating cross-platform metrics, centralized logging, and operational readiness signals into standardized dashboards.
+
+- Implemented an enterprise identity and administration platform standardizing directory governance, role-based access control, identity lifecycle workflows, and privileged administration.
 - Designed and operated a multi-platform DevOps portfolio spanning infrastructure provisioning, automation, FinOps, security operations, recovery automation, Kubernetes platform engineering, and CI/CD delivery.
 
 - Built a 7-node WireGuard mesh with `/32`-scoped peers, Zero Trust PKI, and enforced mutual TLS authentication across hybrid infrastructure environments.
@@ -206,13 +215,18 @@ flowchart LR
         D07[Dev-Ops-07<br>KrakkenOS Asset Operations] --> D08[Dev-Ops-08<br>Data Resilience & Recovery]
         D08 --> D09[Dev-Ops-09<br>Security Station Deployment]
     end
-        subgraph K["Cloud Native Delivery"]
+    subgraph K["Cloud Native Delivery"]
         direction TB
         D10["Dev-Ops-10<br>Kubernetes Platform"] --> D105["Dev-Ops-10.5<br>CI/CD Platform"]
         D105 --> D11["Dev-Ops-11<br>Source Control + Modernized Delivery"]
         D11 --> D12["Dev-Ops-12<br>GitOps + Configuration Management"]
     end
-    F --> O --> R --> K
-```
+    subgraph E["Enterprise Operations & Intelligence"]
+        direction TB
+        D13["Dev-Ops-13<br>Platform Resilience + Recovery Orchestration"] --> D135["Dev-Ops-13.5<br>Unified Telemetry + Observability"]
+        D135 --> D14["Dev-Ops-14<br>AIOps + RAG Remediation (In Progress)"]
+        D14 --> D15["Dev-Ops-15<br>Enterprise Identity + Administration"]
+    end
+    F --> O --> R --> K --> E
 
-**Next:** Dev-Ops-13 Backup & Platform Recovery, Dev-Ops-14 AIOps, Dev-Ops-15 Enterprise Identity & Administration.
+**Next:** Completing Dev-Ops-14 AIOps & RAG Remediation Platform.
