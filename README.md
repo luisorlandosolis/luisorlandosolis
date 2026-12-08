@@ -224,7 +224,7 @@ flowchart LR
     subgraph E["Enterprise Operations & Intelligence"]
         direction TB
         D13["Dev-Ops-13<br>Platform Resilience + Recovery Orchestration"] --> D135["Dev-Ops-13.5<br>Unified Telemetry + Observability"]
-        D135 --> D14["Dev-Ops-14<br>AIOps + RAG Remediation (In Progress)"]
+        D135 --> D14["Dev-Ops-14<br>AIOps + RAG Remediation"]
         D14 --> D15["Dev-Ops-15<br>Enterprise Identity + Administration"]
     end
     F --> O --> R --> K --> E
