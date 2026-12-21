@@ -158,6 +158,7 @@ mindmap
 | Complete | [Dev-Ops-13.5 — Unified Telemetry & Observability Platform](https://github.com/luisorlandosolis/dev-ops-13.5-unified-telemetry-observability-platform) | Unified telemetry collection, metrics aggregation, centralized logging, cross-platform observability pipelines, and operational dashboards |
 | Complete | [Dev-Ops-14 — AIOps & RAG Remediation Platform](https://github.com/luisorlandosolis/dev-ops-14-aiops-rag-remediation-platform-public) | Automated incident triage, retrieval-augmented runbook reasoning, drift diagnosis, and verified remediation workflows built on platform readiness signals |
 | Complete | [Dev-Ops-15 — Enterprise Identity & Administration Platform](https://github.com/luisorlandosolis/dev-ops-15-enterprise-identity-administration-platform) | Enterprise identity lifecycle management, Active Directory governance, role-based access control, privileged administration, and directory automation |
+| Complete | [Dev-Ops-16 — Aegis Resilient Secrets & Multi-Cluster GitOps Delivery Platform](https://github.com/luisorlandosolis/dev-ops-16-aegis-resilient-secrets-multi-cluster-gitops-delivery-platform-public) | Dual-site Proxmox primary/cold-standby architecture, multi-cluster Argo CD GitOps delivery, Prometheus/Grafana observability, and `DRY_RUN_ONLY` failover relay workflows |
 
 ### Highlights
 
@@ -188,7 +189,9 @@ mindmap
 
 - Successfully validated hybrid operational workflows spanning load-balanced application services, WireGuard connectivity, Azure disaster recovery resources, and platform health verification.
 
----
+- Engineered a dual-site GitOps and disaster recovery platform (**Aegis**) combining Proxmox primary/cold-standby nodes, multi-cluster Argo CD delivery, Prometheus/Grafana observability, and a human-in-the-loop `DRY_RUN_ONLY` failover relay workflow.
+
+- ---
 
 ## About Me
 
@@ -226,8 +229,9 @@ flowchart LR
         D13["Dev-Ops-13<br>Platform Resilience + Recovery Orchestration"] --> D135["Dev-Ops-13.5<br>Unified Telemetry + Observability"]
         D135 --> D14["Dev-Ops-14<br>AIOps + RAG Remediation"]
         D14 --> D15["Dev-Ops-15<br>Enterprise Identity + Administration"]
+        D15 --> D16["Dev-Ops-16<br>Aegis Resilient Secrets + Multi-Cluster GitOps"]
     end
     F --> O --> R --> K --> E
-```
+    ```
 
 **Completed Milestone:** All 16 platforms (`Dev-Ops-01` through `Dev-Ops-15`, including `Dev-Ops-14` AIOps & RAG Remediation) are built, documented, and validated.
