@@ -232,6 +232,6 @@ flowchart LR
         D15 --> D16["Dev-Ops-16<br>Aegis Resilient Secrets + Multi-Cluster GitOps"]
     end
     F --> O --> R --> K --> E
-    ```
+  ```
 
 **Completed Milestone:** All 16 platforms (`Dev-Ops-01` through `Dev-Ops-15`, including `Dev-Ops-14` AIOps & RAG Remediation) are built, documented, and validated.
