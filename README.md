@@ -160,7 +160,8 @@ mindmap
 | Complete | [Dev-Ops-15 — Enterprise Identity & Administration Platform](https://github.com/luisorlandosolis/dev-ops-15-enterprise-identity-administration-platform) | Enterprise identity lifecycle management, Active Directory governance, role-based access control, privileged administration, and directory automation |
 | Complete | [Dev-Ops-15.5 — Cloud Infrastructure Resilience & Automated FinOps Pipeline](https://github.com/luisorlandosolis/dev-ops-15.5-cloud-infrastructure-resilience-automated-finops-pipeline-public) | Azure Storage GRS-to-LRS failover, VMSS resiliency, automated PostgreSQL to SQL Server 2022 ETL pipeline, and Grafana OSS FinOps observability |
 | Complete | [Dev-Ops-16 — Aegis Resilient Secrets & Multi-Cluster GitOps Delivery Platform](https://github.com/luisorlandosolis/dev-ops-16-aegis-resilient-secrets-multi-cluster-gitops-delivery-platform-public) | Dual-site Proxmox primary/cold-standby architecture, multi-cluster Argo CD GitOps delivery, Prometheus/Grafana observability, and `DRY_RUN_ONLY` failover relay workflows |
-
+| Complete | [Dev-Ops-17 — OpenTofu & GitLab CI/CD Infrastructure-as-Code Platform](https://github.com/luisorlandosolis/dev-ops-17-unified-hybrid-iac-gitlab-opentofu-platform-public) | Unified hybrid IaC control plane across Azure and Proxmox with Merge Request workflows, GitLab Managed HTTP remote state, native PBKDF2/AES-GCM client-side state and plan encryption, and manual apply gates |
+| Complete | [Dev-Ops-18 — Trusted SLO-Gated Delivery](https://github.com/luisorlandosolis/dev-ops18-trusted-slo-gated-delivery-public) | Hardened container supply chain with immutable `@sha256` builds, Syft SPDX SBOM generation, Trivy CVE scanning, ephemeral CI credentials, and live Prometheus/Pushgateway/Grafana SLO-gated promotion |
 ### Highlights
 
 - Engineered a platform resilience and recovery orchestration layer featuring automated backup verification, failover workflows, and disaster recovery validation.
@@ -193,7 +194,10 @@ mindmap
 - Engineered a dual-site GitOps and disaster recovery platform (**Aegis**) combining Proxmox primary/cold-standby nodes, multi-cluster Argo CD delivery, Prometheus/Grafana observability, and a human-in-the-loop `DRY_RUN_ONLY` failover relay workflow.
 
 - Engineered a cloud infrastructure resilience and automated FinOps pipeline (Dev-Ops-15.5) featuring Azure Storage GRS-to-LRS failover, VMSS resiliency, automated PostgreSQL to SQL Server 2022 ETL ingestion, and Grafana OSS cost observability.
-- ---
+
+- Engineered a unified hybrid IaC control plane (**Dev-Ops-17**) using OpenTofu and GitLab CI/CD across Azure and Proxmox, featuring Merge Request-driven `Validate → Plan → Approve → Apply` workflows, GitLab Managed HTTP remote state, native `pbkdf2` + `aes_gcm` client-side state and plan encryption, and manual apply gates.
+
+- Built a trusted SLO-gated delivery pipeline (**Dev-Ops-18**) embedding immutable `@sha256` container builds, Anchore Syft SPDX SBOM generation (`sbom.spdx.json`), Aqua Trivy CVE scanning (`trivy-report.json`) with ephemeral CI credentials, and live Prometheus/Pushgateway/Grafana SLO-gated promotion.- ---
 
 ## About Me
 
@@ -205,34 +209,32 @@ I design, build, validate, and document integrated platforms spanning infrastruc
 
 ```mermaid
 flowchart LR
-    subgraph F["Foundation"]
+    subgraph C1["Phase 1: Foundation & Security"]
         direction TB
         D01["Dev-Ops-01<br>Secure Remote Operations"] --> D02["Dev-Ops-02<br>Multi-OS Automation"]
         D02 --> D03["Dev-Ops-03<br>Infrastructure Provisioning"]
-    end
-    subgraph O["Observability & Security"]
-        direction TB
-        D04["Dev-Ops-04<br>FinOps & Observability"] --> D05["Dev-Ops-05<br>Certificate Lifecycle & Security"]
+        D03 --> D04["Dev-Ops-04<br>FinOps & Observability"]
+        D04 --> D05["Dev-Ops-05<br>Certificate Lifecycle & Security"]
         D05 --> D06["Dev-Ops-06<br>Recovery Automation"]
+        D06 --> D07["Dev-Ops-07<br>KrakkenOS Asset Operations"]
     end
-    subgraph R["Administration & Resilience"]
+    subgraph C2["Phase 2: Resilience & Cloud Native"]
         direction TB
-        D07["Dev-Ops-07<br>KrakkenOS Asset Operations"] --> D08["Dev-Ops-08<br>Data Resilience & Recovery"]
-        D08 --> D09["Dev-Ops-09<br>Security Station Deployment"]
+        D08["Dev-Ops-08<br>Data Resilience & Recovery"] --> D09["Dev-Ops-09<br>Security Station Deployment"]
+        D09 --> D10["Dev-Ops-10<br>Kubernetes Platform"]
+        D10 --> D105["Dev-Ops-10.5<br>CI/CD Platform"]
+        D105 --> D11["Dev-Ops-11<br>Source Control + Delivery"]
+        D11 --> D12["Dev-Ops-12<br>GitOps + Config Management"]
+        D12 --> D13["Dev-Ops-13<br>Platform Resilience + Recovery"]
     end
-    subgraph K["Cloud Native Delivery"]
+    subgraph C3["Phase 3: Enterprise Ops & Trusted Delivery"]
         direction TB
-        D10["Dev-Ops-10<br>Kubernetes Platform"] --> D105["Dev-Ops-10.5<br>CI/CD Platform"]
-        D105 --> D11["Dev-Ops-11<br>Source Control + Modernized Delivery"]
-        D11 --> D12["Dev-Ops-12<br>GitOps + Configuration Management"]
-    end
-    subgraph E["Enterprise Operations & Intelligence"]
-        direction TB
-        D13["Dev-Ops-13<br>Platform Resilience + Recovery Orchestration"] --> D135["Dev-Ops-13.5<br>Unified Telemetry + Observability"]
-        D135 --> D14["Dev-Ops-14<br>AIOps + RAG Remediation"]
-        D14 --> D15["Dev-Ops-15<br>Enterprise Identity + Administration"]
-        D15 --> D155["Dev-Ops-15.5<br>Cloud Resilience + Automated FinOps"]
-        D155 --> D16["Dev-Ops-16<br>Aegis Resilient Secrets + Multi-Cluster GitOps"]
+        D135["Dev-Ops-13.5<br>Unified Telemetry + Observability"] --> D14["Dev-Ops-14<br>AIOps + RAG Remediation"]
+        D14 --> D15["Dev-Ops-15<br>Enterprise Identity + Admin"]
+        D15 --> D155["Dev-Ops-15.5<br>Cloud Resilience + FinOps"]
+        D155 --> D16["Dev-Ops-16<br>Aegis Multi-Cluster GitOps"]
+        D16 --> D17["Dev-Ops-17<br>OpenTofu & GitLab IaC"]
+        D17 --> D18["Dev-Ops-18<br>Trusted SLO-Gated Delivery"]
     end
     F --> O --> R --> K --> E
   ```
