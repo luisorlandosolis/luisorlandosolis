@@ -209,34 +209,40 @@ I design, build, validate, and document integrated platforms spanning infrastruc
 
 ```mermaid
 flowchart LR
-    subgraph C1["Phase 1: Foundation & Security"]
+    subgraph F["Foundation"]
         direction TB
-        D01["Dev-Ops-01<br>Secure Remote Operations"] --> D02["Dev-Ops-02<br>Multi-OS Automation"]
-        D02 --> D03["Dev-Ops-03<br>Infrastructure Provisioning"]
+        D01["Dev-Ops-01<br>Secure Remote Ops"] --> D02["Dev-Ops-02<br>Multi-OS Automation"]
+        D02 --> D03["Dev-Ops-03<br>Infra Provisioning"]
         D03 --> D04["Dev-Ops-04<br>FinOps & Observability"]
-        D04 --> D05["Dev-Ops-05<br>Certificate Lifecycle & Security"]
-        D05 --> D06["Dev-Ops-06<br>Recovery Automation"]
-        D06 --> D07["Dev-Ops-07<br>KrakkenOS Asset Operations"]
     end
-    subgraph C2["Phase 2: Resilience & Cloud Native"]
+    subgraph O["Security & Resilience"]
         direction TB
-        D08["Dev-Ops-08<br>Data Resilience & Recovery"] --> D09["Dev-Ops-09<br>Security Station Deployment"]
-        D09 --> D10["Dev-Ops-10<br>Kubernetes Platform"]
+        D05["Dev-Ops-05<br>Cert Lifecycle & Security"] --> D06["Dev-Ops-06<br>Recovery Automation"]
+        D06 --> D07["Dev-Ops-07<br>KrakkenOS Asset Ops"]
+        D07 --> D08["Dev-Ops-08<br>Data Resilience"]
+    end
+    subgraph R["Cloud Native"]
+        direction TB
+        D09["Dev-Ops-09<br>Security Station"] --> D10["Dev-Ops-10<br>Kubernetes Platform"]
         D10 --> D105["Dev-Ops-10.5<br>CI/CD Platform"]
         D105 --> D11["Dev-Ops-11<br>Source Control + Delivery"]
-        D11 --> D12["Dev-Ops-12<br>GitOps + Config Management"]
-        D12 --> D13["Dev-Ops-13<br>Platform Resilience + Recovery"]
     end
-    subgraph C3["Phase 3: Enterprise Ops & Trusted Delivery"]
+    subgraph K["Enterprise Ops"]
         direction TB
-        D135["Dev-Ops-13.5<br>Unified Telemetry + Observability"] --> D14["Dev-Ops-14<br>AIOps + RAG Remediation"]
-        D14 --> D15["Dev-Ops-15<br>Enterprise Identity + Admin"]
-        D15 --> D155["Dev-Ops-15.5<br>Cloud Resilience + FinOps"]
-        D155 --> D16["Dev-Ops-16<br>Aegis Multi-Cluster GitOps"]
-        D16 --> D17["Dev-Ops-17<br>OpenTofu & GitLab IaC"]
-        D17 --> D18["Dev-Ops-18<br>Trusted SLO-Gated Delivery"]
+        D12["Dev-Ops-12<br>GitOps + Config Mgmt"] --> D13["Dev-Ops-13<br>Platform Resilience"]
+        D13 --> D135["Dev-Ops-13.5<br>Unified Telemetry"]
+        D135 --> D14["Dev-Ops-14<br>AIOps + RAG Remediation"]
     end
+    subgraph E["IaC & Trusted Delivery"]
+        direction TB
+        D15["Dev-Ops-15<br>Enterprise Identity"] --> D155["Dev-Ops-15.5<br>Cloud Resilience + FinOps"]
+        D155 --> D16["Dev-Ops-16<br>Aegis Multi-Cluster"]
+        D16 --> D17["Dev-Ops-17<br>OpenTofu & GitLab IaC"]
+        D17 --> D18["Dev-Ops-18<br>SLO-Gated Delivery"]
+    end
+
     F --> O --> R --> K --> E
+
   ```
 
 **Completed Milestone:** All 16 platforms (`Dev-Ops-01` through `Dev-Ops-15`, including `Dev-Ops-14` AIOps & RAG Remediation) are built, documented, and validated.
